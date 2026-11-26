@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мәдени-генетикалық код</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4ecdd; --ink:#1d1a16; --ink-2:#5b5346; --ochre:#b5712a; --indigo:#1f2f4f;
+  --rule:#d8ccb5; --card:#fbf6ec; --sky:#dfe7ef;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141a24; --ink:#efe7d6; --ink-2:#a9a08c; --ochre:#e0a25c; --indigo:#0d1320;
+    --rule:#2c3646; --card:#1a2231; --sky:#1b2536; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141a24; --ink:#efe7d6; --ink-2:#a9a08c; --ochre:#e0a25c; --indigo:#0d1320;
+  --rule:#2c3646; --card:#1a2231; --sky:#1b2536; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.22rem;line-height:1.6;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;
+  background-image:radial-gradient(var(--rule) .6px,transparent .6px);background-size:14px 14px}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--ochre);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 1.4rem}
+
+/* HERO */
+.hero{min-height:92vh;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:4rem 0 3rem}
+.hero .label{font-family:var(--sans);font-weight:800;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ochre)}
+.hero h1{font-weight:400;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.6rem 0 1.2rem}
+.hero h1 em{color:var(--ochre)}
+.hero p.lead{font-size:1.3rem;color:var(--ink-2);max-width:32rem;font-style:italic}
+.emblem{width:100%;max-width:420px;justify-self:center;animation:spin 90s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.6rem}
+.tags span{font-family:var(--sans);font-size:.78rem;font-weight:600;padding:.35rem .8rem;border:1px solid var(--rule);border-radius:2px;color:var(--ink-2)}
+@media (max-width:820px){.hero{grid-template-columns:1fr;min-height:auto}.emblem{max-width:260px;order:-1}}
+
+/* SECTIONS */
+.chapter{display:grid;grid-template-columns:120px 1fr;gap:2rem;padding:4.5rem 0;border-top:1px solid var(--rule)}
+.chapter .mark{font-family:var(--sans);font-weight:800;font-size:.75rem;letter-spacing:.2em;color:var(--ochre);position:sticky;top:2rem;align-self:start}
+.chapter .mark b{display:block;font-family:var(--serif);font-weight:400;font-size:3.4rem;line-height:1;color:var(--ink);letter-spacing:0}
+.chapter h2{font-weight:400;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.15;margin:0 0 1.2rem}
+.chapter h3{font-family:var(--sans);font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);margin:2.2rem 0 .6rem}
+.chapter p{margin:0 0 1.1rem;max-width:40rem}
+.dropcap::first-letter{float:left;font-size:4.4rem;line-height:.85;padding:.35rem .6rem 0 0;color:var(--ochre);font-weight:600}
+@media (max-width:700px){.chapter{grid-template-columns:1fr;gap:.6rem}.chapter .mark{position:static}.chapter .mark b{font-size:2.4rem;display:inline;margin-right:.5rem}}
+
+/* MARGIN STAMP NOTES */
+.stamp{position:relative;margin:2rem 0;padding:1.3rem 1.5rem 1.3rem 4.6rem;background:var(--card);border:1px solid var(--rule);border-radius:4px}
+.stamp::before{content:"!";position:absolute;left:1.2rem;top:1.1rem;width:2.1rem;height:2.1rem;border-radius:50%;
+  background:var(--indigo);color:var(--paper);font-family:var(--sans);font-weight:800;display:grid;place-items:center;font-size:1rem}
+.stamp strong{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--indigo);margin-bottom:.35rem}
+.stamp p{margin:0;font-size:1.12rem}
+
+/* THREE BONDS */
+.bonds{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+.bond{background:var(--card);border-top:3px solid var(--ochre);padding:1.2rem 1.1rem}
+.bond .n{font-family:var(--sans);font-size:.7rem;font-weight:800;color:var(--ochre);letter-spacing:.15em}
+.bond h4{font-weight:600;font-size:1.35rem;margin:.3rem 0 .4rem}
+.bond p{font-size:1rem;color:var(--ink-2);margin:0}
+@media (max-width:700px){.bonds{grid-template-columns:1fr}}
+
+/* CODE TILES */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.7rem;margin:1.6rem 0}
+.tiles div{border:1px solid var(--rule);padding:.9rem 1rem;font-family:var(--sans);font-size:.92rem;font-weight:600;background:var(--paper);transition:transform .25s,background .25s}
+.tiles div:hover{transform:translateY(-3px);background:var(--sky)}
+.tiles div::before{content:"◆";color:var(--ochre);margin-right:.5rem;font-size:.7rem}
+
+/* CONTRAST */
+.contrast{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);margin:2rem 0}
+.contrast > div{padding:1.4rem 1.5rem}
+.contrast > div + div{border-left:1px solid var(--rule)}
+.contrast h4{font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 .6rem}
+.contrast .then h4{color:var(--ink-2)} .contrast .now h4{color:var(--indigo)}
+.contrast p{font-size:1.05rem;margin:0}
+@media (max-width:700px){.contrast{grid-template-columns:1fr}.contrast > div + div{border-left:0;border-top:1px solid var(--rule)}}
+
+/* TIMELINE */
+.line{position:relative;margin:2rem 0 1rem;padding-left:2rem;border-left:1px dashed var(--ochre)}
+.line .pt{position:relative;margin-bottom:1.6rem}
+.line .pt::before{content:"";position:absolute;left:-2.44rem;top:.45rem;width:11px;height:11px;background:var(--paper);border:2px solid var(--ochre);transform:rotate(45deg)}
+.line .pt small{font-family:var(--sans);font-weight:800;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre)}
+.line .pt p{margin:.25rem 0 0;font-size:1.08rem}
+
+/* LANGUAGE QUOTE */
+.pull{font-style:italic;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.3;text-align:center;padding:3rem 1rem;margin:2rem 0;color:var(--indigo);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pull span{display:block;margin-top:1rem;font-family:var(--sans);font-size:.72rem;font-style:normal;letter-spacing:.18em;color:var(--ochre);text-transform:uppercase}
+
+/* FINAL */
+.finale{background:var(--indigo);color:var(--paper);padding:4.5rem 0;margin-top:1rem}
+.finale .wrap h2{font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);margin:0 0 1rem;color:var(--paper)}
+.finale .wrap p{max-width:40rem;margin:0 0 1rem;color:#d6cdb9}
+.finale .rings{width:90px;height:90px;margin-bottom:1.5rem;opacity:.9}
+footer{padding:2rem 0 2.5rem;font-family:var(--sans);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="label">Ғылыми-танымдық очерк · Мәдениеттану</div>
+      <h1>Мәдени-<em>генетикалық</em> код дегеніміз не?</h1>
+      <p class="lead">Адамзат тарихын зерттеудегі өркениеттік тәсіл: әрбір этностың бірегей мәдени ерекшелігі, оның сақталуы мен жаңғыруы туралы.</p>
+      <div class="tags">
+        <span>өркениет</span><span>ұлттық дәстүрлер</span><span>ұлттық нышан</span><span>технократиялық</span><span>жаңғырту</span>
+      </div>
+    </div>
+    <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="var(--ochre)" stroke-width="1.2">
+        <circle cx="100" cy="100" r="96" opacity=".5"/>
+        <circle cx="100" cy="100" r="78" stroke-dasharray="2 4"/>
+        <circle cx="100" cy="100" r="60"/>
+      </g>
+      <g stroke="var(--indigo)" stroke-width="1.6" fill="none">
+        <path d="M100 40 L100 160 M40 100 L160 100"/>
+        <path d="M100 40 L114 54 L100 68 L86 54 Z M100 132 L114 146 L100 160 L86 146 Z M40 100 L54 86 L68 100 L54 114 Z M132 100 L146 86 L160 100 L146 114 Z"/>
+        <path d="M62 62 L138 138 M138 62 L62 138" opacity=".55"/>
+        <path d="M100 74 C122 84 122 116 100 126 C78 116 78 84 100 74 Z" fill="var(--ochre)" fill-opacity=".25"/>
+      </g>
+      <circle cx="100" cy="100" r="5" fill="var(--indigo)"/>
+    </svg>
+  </header>
+
+  <section class="chapter" id="kirispe">
+    <div class="mark"><b>01</b>КІРІСПЕ</div>
+    <div>
+      <h2>Ұрпақтан ұрпаққа берілетін үнсіз мұра</h2>
+      <p class="dropcap">Әрбір этнос, ұлт пен өркениеттің бірегей өзіндік мәдени ерекшеліктеріне үлкен назар аударуды қажет етеді. Бұл ерекшеліктер этносқа тарихтың кез келген қиыншылығының алдында өзінің қайталанбас келбетін сақтауға мүмкіндік береді. Сонымен бірге олар этностың өмір сүруіне де жауап береді.</p>
+      <p>Ерекше мәдени белгілер жаңа ұрпаққа тілдегі, мифология мен мәдени нышандардағы ақпарат түрінде беріледі. Ол этнос мүшелерінің рухани дүниесі мен өзіндік санасын анықтайды. Өзіндік мәдениетті жоғалту күйреуге, бөтен мәдениетке араласып кетуге әкеледі.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="anyktama">
+    <div class="mark"><b>02</b>АНЫҚТАМА</div>
+    <div>
+      <h2>Көрінбейтін, бірақ өмір сүретін «құпия» код</h2>
+      <p>Әрбір этностың мәдениетінде тек өздеріне ғана түсінікті және солардың ғана арасын біріктіретін идеялар, түсініктер, нышандар мен белгілер жүйесі болады. Этностың осы ішкі әлемі көзге көрінбейді: ол бөгделер үшін жасырын, бірақ өз ішінде толық мәнді «мәдени-генетикалық коды» ретінде өмір сүреді.</p>
+
+      <h3>«Генетикалық» сөзінің мағынасы</h3>
+      <p>Сөзбе-сөз алғанда бұл қан, ген, ДНҚ арқылы берілетін нәрсе. Бұл ішінара солай: біз ата-бабаларымыздың генетикалық жадын сақтаймыз. Қазақстан жерінде туғандар энеолит жылқышыларының, қола дәуірінің жауынгер арбакештерінің, сақ садақшылары мен зергерлерінің, жартастағы сурет авторларының, ежелгі қорғандар мен кесенелер құрылысшыларының, руналық мәтіндер авторларының, отқа, Күнге, Тәңірге табынушылардың, алғашқы түркі мұсылмандарының, қолөнершілер мен егіншілердің, түркі және моңғол жауынгерлерінің генетикалық жадын жалғастырушылар.</p>
+      <p>Бізде ата-бабаларымыздың қаны, олардың гендері бар. Бұл әрбір қазақ білуге міндетті «жеті атаны» ғана емес, одан әлдеқайда ертеректегіні де қамтиды. Жеті ұрпақ бар-жоғы екі жүз жыл. Көшпелілер өркениетіне шамамен үш мың жыл болды. Ботай мәдениетінен санасақ, бес мың жылдан асып, генетикалық тамырларымыз тереңге кетеді.</p>
+
+      <div class="stamp">
+        <strong>Назар аударыңдар</strong>
+        <p>Мәдени-генетикалық код этнос мүшелерінің арасындағы ерекше өзара байланыстар: биологиялық (шығу тегі ортақ генетикалық жад), тарихи (ортақ тарих және тарихи жад) және әлеуметтік (ортақ қағидалар, өнегелі құндылықтар мен дәстүрлер).</p>
+      </div>
+
+      <div class="bonds">
+        <div class="bond"><div class="n">I</div><h4>Биологиялық</h4><p>Шығу тегі ортақ генетикалық жад.</p></div>
+        <div class="bond"><div class="n">II</div><h4>Тарихи</h4><p>Ортақ тарих пен тарихи жад.</p></div>
+        <div class="bond"><div class="n">III</div><h4>Әлеуметтік</h4><p>Ортақ қағидалар, құндылықтар, дәстүрлер.</p></div>
+      </div>
+
+      <p>Дегенмен генетикалық деген ұғым метафора. Ұлттың генетикалық кодын этнос ішіндегі биологиялық туыстықтан ауқымдырақ түсінген жөн. Мұнда этностың мәні мен оны басқалардан ажыратып тұратын мәдени мұра туралы сөз болады. Дала кеңістігінде бір-бірін алмастырған мәдениеттер толқыны өзінен бұрынғы мәдениетті жойған жоқ, оны өзіне қабылдады. Осылайша олар Қазақстан аумағында қазақ этносын қалыптастыруда генетикалық қана емес, мәдени қызмет те атқарды.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="kurylymy">
+    <div class="mark"><b>03</b>ҚҰРЫЛЫМЫ</div>
+    <div>
+      <h2>Кодтың құрамы: нышаннан қанатты сөзге дейін</h2>
+      <p>Мәдени-генетикалық код этникалық сана-сезім үшін маңызды түсініктерді қамтиды, этностың ерекше белгілерін көрсетеді және ұлттық мұратқа сәйкес келеді. Ішінде жалпыадамзаттық адамгершілік қағидалары мен құндылықтары да бар. Сондай-ақ тіл, Отан, мифтік және эпикалық бейнелер, халықтық музыка сияқты өзіндік, тұрақты түсініктер де болады.</p>
+
+      <div class="tiles">
+        <div>нышандар мен бейнелер</div><div>салттар мен дәстүрлер</div><div>ғұрыптар</div><div>музыка</div><div>дүниенің тілдік бейнесі</div>
+        <div>фольклор</div><div>халықтық ырымдар</div><div>мақал-мәтелдер</div><div>өнегелілік құндылықтар</div><div>эпос пен тарихи мұра</div>
+      </div>
+
+      <div class="stamp">
+        <strong>Назар аударыңдар</strong>
+        <p>Ұлттың коды осы элементтердің бәрінде бірге сақталады. Ол халықтың өз өткенін қалай көретінін, бүгінін қалай қабылдайтынын, болашағын қалай болжайтынын және қазіргі сәтте қандай мұратқа ұмтылатынын айқындайды.</p>
+      </div>
+
+      <h3>Өткен туралы түсінік өзгереді</h3>
+      <p>Өткен туралы түсініктер өзгеруі мүмкін. Кеңестік кезеңде көптеген халықтық дәстүр көнерген, жойылып бара жатқан дәстүр ретінде қабылданды. Бүгін олар этнос өмірінің негізін құрайтын ата-бабалардың аса бағалы мұрасы ретінде қаралады. Өз этносының мәдениетін және өткенін жақтырмау мәдени-генетикалық кодтың бұзылуымен байланысты. Ол ұлттық нигилизмге, этникалық тегінің құндылықтарын жоққа шығаруға және өз этносын төмен бағалауға әкеледі.</p>
+
+      <h3>Кодтың тасымалдаушысы</h3>
+      <p>Егер адам өз этносының тілін меңгерсе, дәстүрлерді құрметтеп сақтаса, өз тарихын білсе, өз мәдениетін түсініп, қабылдап, сүйсе, ол кодтың тасымалдаушысы. Ол өзін өз этносымен біртұтас санайды.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="til">
+    <div class="mark"><b>04</b>ТІЛ</div>
+    <div>
+      <h2>Тіл – кодты сақтайтын негізгі жад</h2>
+      <p>Мәдени-генетикалық код әлемнің ұлттық бейнесін, этностың ұжымдық дүниетанымын сақтайды: өмір салтының ерекшеліктерін, қоғамдағы өзара қарым-қатынас қағидаттарын, басқа халықтарға, жерге және табиғатқа көзқарасын. Әлемнің ұлттық бейнесін келесі ұрпаққа беру тіл арқылы жүзеге асады.</p>
+      <p>Тіл мәдениетпен тығыз байланысты, оның ажырамас бөлігі. Тіл дүниені этникалық танудың өзіндік ерекшелігін көрсетеді. Тіл – мәдениеттің іргетасы. Ол өзіне этномәдени ақпаратты жинақтап, сақтайды.</p>
+      <div class="stamp">
+        <strong>Назар аударыңдар</strong>
+        <p>Шетелдік сөздермен араластырмай, тіл тазалығын сақтаңдар. Өйткені шетелдік сөздер бөтен мәдениеттің ізін, бөтен нышандарды, яғни басқа этностардың кодтық ақпаратын сақтайды.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="kenes">
+    <div class="mark"><b>05</b>ХХ ҒАСЫР</div>
+    <div>
+      <h2>Бұзылған сабақтастық</h2>
+      <p>Кеңестік кезеңде қазақ тілі, онымен бірге мәдениет пен этнос орыстандыру саясатының, қазақ мектептерінің жабылуының, орыс тілінің өмірдің барлық саласына, әсіресе қалаларға енуінің салдарынан орасан зардап шекті. Орыс мектептерінде оқып жүріп, көптеген қазақ ана тілін ұмытты, туған мәдениетімен байланысын жоғалтты. Ұлттық нигилизмге салынып, ана тілі мен мәдениетін білу қажеттігін жоққа шығарды. Бұл Кеңестер Одағының көптеген басқа этностарына да қатысты.</p>
+
+      <div class="contrast">
+        <div class="then"><h4>Жаңғыртудың бір жағы</h4><p>Индустрияландыру, революциялық қайта құрулар, «сызықтық» прогреске сенім. Табиғатқа, Жерге және оның ресурстарына аяусыз қарау, экологиялық тепе-теңдікті бұзу.</p></div>
+        <div class="now"><h4>Нәтижесі</h4><p>Басқа өркениеттің тәжірибесі мен дүниетанымы енгізіліп, көшпелілік өркениетіне орны толмас залал келді. Миллиондаған қазақ қырылды. Ұрпақтар сабақтастығы үзілді.</p></div>
+      </div>
+
+      <p>ХХ ғасыр жаңғырту, индустрияландыру және революциялық қайта құрулар ғасыры болды. Технократиялық жаңғырту қазақ халқының мәдениеті мен дәстүрлеріне немқұрайды қарады. Нәтижесінде қазақ мәдениеті мен тілі жойылып кете жаздады, ал мәдени-генетикалық кодты жоғалту қаупі туды.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="qalpy">
+    <div class="mark"><b>06</b>ҚАЙТА ЖАҢҒЫРУ</div>
+    <div>
+      <h2>Тәуелсіздік: кодты қалпына келтіру</h2>
+      <p>Тәуелсіз Қазақстанда ұлттық мәдениетке басымдық берілді. Қазақ этносы мен өркениетінің негізі ретінде мемлекеттік тілге және оған сүйенген мәдениетке ерекше көңіл бөлінді. Мәдени-генетикалық кодты қалпына келтіру және жаңадан толықтыру жалғасып жатыр.</p>
+
+      <div class="line">
+        <div class="pt"><small>Тәуелсіздіктің алғашқы күндері</small><p>Тіл, әдебиет, дәстүр мен салт-дәстүрге көңіл бөлінді.</p></div>
+        <div class="pt"><small>Тұңғыш Президент Н.Ә. Назарбаев</small><p>Көпұлтты елде бейбітшілік пен келісімді сақтау, барлық этностардың қазақ тілі айналасында интеграциялануына қамқорлық.</p></div>
+        <div class="pt"><small>Жаңа үлгідегі жаңғыру</small><p>Этностың үздік дәстүрін сақтауға бағытталған, тарихқа және рухани мұраға сүйенетін жаңғыру.</p></div>
+      </div>
+
+      <p>Мұндай интеграция қазақ этносының мәдени-генетикалық коды толық қалпына келгенде, тілі, әдебиеті, өнері мен мәдениеті қайта дамығанда ғана орын алады.</p>
+
+      <div class="stamp">
+        <strong>Назар аударыңдар</strong>
+        <p>Әрбір адам туған жерін сүюге, оның табиғатына ерекше ұқыптылықпен қарауға, тарихын білуге, мәдени-тарихи ескерткіштері мен қасиетті жерлерін сақтауға міндетті.</p>
+      </div>
+
+      <h3>Туған жер және патриотизм</h3>
+      <p>Туған жер әркімнің шырқ ете түскен, бауырында еңбектеп, қадам басқан қасиетті мекені. Туған жерге, оның мәдениеті мен салт-дәстүрлеріне айрықша ықыласпен атсалысу – шынайы патриотизмнің маңызды көріністерінің бірі. Бұл кез келген халықты жай біріктіріп қойған қауымнан шын мәніндегі ұлтқа айналдыратын мәдени-генетикалық кодтың негізі.</p>
+
+      <h3>Экологиялық қағида</h3>
+      <p>Көшпелілер өркениеті адамның табиғатқа бейімделуі барысында пайда болды. Өмірге төзімді өркениет жасау үшін адам табиғатты қайта жасауға немесе жоюға емес, оған бейімделуге ұмтылуы тиіс. Сондықтан ата-бабаларымыздың экологияны қорғау дәстүрлерін есте сақтау өте маңызды. Мыңдаған жыл бойы ұқыппен және үнемді пайдаланылған табиғатты қайта қалпына келтіру қажет. Адам табиғатпен толық үйлесімге қайта оралуы тиіс. Бұл қоғам үйлесімінің кепілі.</p>
+    </div>
+  </section>
+
+  <div class="pull">
+    «Мәдени-генетикалық код – өркениеттің негізі.»
+    <span>Қорытынды</span>
+  </div>
+
+</main>
+
+<section class="finale">
+  <div class="wrap">
+    <svg class="rings" viewBox="0 0 90 90" aria-hidden="true"><g fill="none" stroke="#e0a25c" stroke-width="1.5"><circle cx="45" cy="45" r="42" opacity=".4"/><circle cx="45" cy="45" r="28"/><circle cx="45" cy="45" r="12" fill="#e0a25c" fill-opacity=".4"/></g></svg>
+    <h2>Бұл – сабақтастық туралы</h2>
+    <p>Бұл рухани құндылықтар, ұғымдар, тәжірибе мен дәстүрлер. Олар тіл мен нышандардың көмегімен адамдарды көрінбейтін жіппен байланыстырып, ұрпақтан-ұрпаққа беріледі.</p>
+    <p>Мәдени-генетикалық кодтың бұзылуы этносқа жойылу қаупін төндіретін қауіпті салдарға әкеледі.</p>
+  </div>
+</section>
+
+<footer>Мәдени-генетикалық код · Ғылыми-танымдық очерк</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function update(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?h.scrollTop/max:0;
+    bar.style.transform='scaleX('+p+')';
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  update();
+})();
+</script>
+</body>
+</html>
